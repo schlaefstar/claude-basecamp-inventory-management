@@ -26,6 +26,15 @@
             Reports
           </router-link>
         </nav>
+        <button class="theme-toggle" type="button" :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'" @click="toggleDarkMode">
+          <svg v-if="isDark" width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M12 2V4M12 20V22M4 12H2M22 12H20M19.07 4.93L17.66 6.34M6.34 17.66L4.93 19.07M19.07 19.07L17.66 17.66M6.34 6.34L4.93 4.93" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <svg v-else width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M20 14.5C18.79 15.35 17.32 15.85 15.74 15.85C11.6 15.85 8.25 12.5 8.25 8.36C8.25 6.78 8.75 5.31 9.6 4.1C6.02 4.9 3.35 8.1 3.35 11.92C3.35 16.34 6.94 19.93 11.36 19.93C15.18 19.93 18.38 17.26 19.18 13.68" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
         <LanguageSwitcher />
         <ProfileMenu
           @show-profile-details="showProfileDetails = true"
@@ -59,6 +68,7 @@ import { ref, onMounted, computed } from 'vue'
 import { api } from './api'
 import { useAuth } from './composables/useAuth'
 import { useI18n } from './composables/useI18n'
+import { useDarkMode } from './composables/useDarkMode'
 import FilterBar from './components/FilterBar.vue'
 import ProfileMenu from './components/ProfileMenu.vue'
 import ProfileDetailsModal from './components/ProfileDetailsModal.vue'
@@ -77,6 +87,7 @@ export default {
   setup() {
     const { currentUser } = useAuth()
     const { t } = useI18n()
+    const { isDark, toggleDarkMode } = useDarkMode()
     const showProfileDetails = ref(false)
     const showTasks = ref(false)
     const apiTasks = ref([])
@@ -150,6 +161,8 @@ export default {
 
     return {
       t,
+      isDark,
+      toggleDarkMode,
       showProfileDetails,
       showTasks,
       tasks,
@@ -174,6 +187,122 @@ body {
   color: #1e293b;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 1rem;
+  background: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+[data-theme="dark"] body {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .top-nav {
+  background: #1e293b;
+  border-bottom-color: #334155;
+}
+
+[data-theme="dark"] .logo h1 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .subtitle {
+  color: #94a3b8;
+  border-left-color: #334155;
+}
+
+[data-theme="dark"] .nav-tabs a {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .nav-tabs a:hover {
+  color: #f8fafc;
+  background: #334155;
+}
+
+[data-theme="dark"] .nav-tabs a.active {
+  color: #60a5fa;
+  background: #1e3a5f;
+}
+
+[data-theme="dark"] .theme-toggle {
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .theme-toggle:hover {
+  background: #334155;
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .page-header h2 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .page-header p {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+[data-theme="dark"] .stat-label {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .stat-value {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .card-header {
+  border-bottom-color: #334155;
+}
+
+[data-theme="dark"] .card-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] thead {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+[data-theme="dark"] th {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] td {
+  color: #cbd5e1;
+  border-top-color: #334155;
+}
+
+[data-theme="dark"] tbody tr:hover {
+  background: #273449;
+}
+
+[data-theme="dark"] .loading {
+  color: #94a3b8;
 }
 
 .app {
